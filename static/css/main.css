@@ -1,0 +1,329 @@
+/* ===== リセット・ベース ===== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --color-bg:       #f4f6f8;
+    --color-surface:  #ffffff;
+    --color-border:   #dde1e7;
+    --color-primary:  #3b6ef8;
+    --color-primary-hover: #2b5ce6;
+    --color-danger:   #e03e3e;
+    --color-text:     #1a1d23;
+    --color-muted:    #6b7280;
+    --color-nav-bg:   #1a1d23;
+    --color-nav-text: #f4f6f8;
+    --radius:         8px;
+    --shadow:         0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ===== ヘッダー・ナビ ===== */
+header {
+    background-color: var(--color-nav-bg);
+    color: var(--color-nav-text);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+nav {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.nav-brand {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-nav-text);
+    letter-spacing: 0.05em;
+    margin-right: auto;
+}
+
+nav form {
+    margin: 0;
+}
+
+nav button[type="submit"] {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: var(--radius);
+    color: var(--color-nav-text);
+    cursor: pointer;
+    font-size: 13px;
+    padding: 6px 16px;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+nav button[type="submit"]:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* ===== メインコンテンツ ===== */
+main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+h1 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: var(--color-text);
+}
+
+p {
+    color: var(--color-muted);
+    margin-bottom: 12px;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+ul li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-muted);
+}
+
+/* ===== フォーム：テキスト系 ===== */
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    padding: 10px 14px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    width: 100%;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(59, 110, 248, 0.15);
+}
+
+/* ===== フォーム：textarea ===== */
+textarea {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.6;
+    outline: none;
+    padding: 10px 14px;
+    resize: vertical;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    width: 100%;
+}
+
+textarea:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(59, 110, 248, 0.15);
+}
+
+/* ===== フォーム：select ===== */
+select {
+    appearance: none;
+    background-color: var(--color-surface);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7280' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    padding: 10px 40px 10px 14px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    width: 100%;
+}
+
+select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(59, 110, 248, 0.15);
+}
+
+/* ===== フォーム：radio / checkbox ===== */
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: var(--color-primary);
+    cursor: pointer;
+    flex-shrink: 0;
+    height: 17px;
+    width: 17px;
+}
+
+.radio-group,
+.check-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.radio-item,
+.check-item {
+    align-items: center;
+    cursor: pointer;
+    display: flex;
+    gap: 8px;
+}
+
+.radio-item label,
+.check-item label {
+    color: var(--color-text);
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+/* ===== フォーム：送信ボタン ===== */
+input[type="submit"] {
+    background-color: var(--color-primary);
+    border: none;
+    border-radius: var(--radius);
+    color: #fff;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: 8px;
+    padding: 12px;
+    transition: background-color 0.15s;
+    width: 100%;
+}
+
+input[type="submit"]:hover {
+    background-color: var(--color-primary-hover);
+}
+
+/* ===== ラベル ===== */
+label {
+    color: var(--color-muted);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+}
+
+/* ===== バリデーションエラー ===== */
+.err {
+    background-color: #fef2f2;
+    border: 1px solid #fca5a5;
+    border-radius: var(--radius);
+    color: var(--color-danger);
+    font-size: 13px;
+    padding: 8px 12px;
+}
+
+/* ===== ログインフォーム ===== */
+.auth-form {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 60px auto 0;
+    max-width: 400px;
+    padding: 36px 32px;
+}
+
+.auth-form span {
+    color: var(--color-muted);
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    margin-bottom: 4px;
+}
+
+/* ===== メールフォーム ===== */
+.field-optional {
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+
+.mail-form {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 640px;
+    padding: 36px 32px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* ===== 送信完了 ===== */
+.sent-box {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    max-width: 480px;
+    padding: 40px 36px;
+}
+
+.sent-box h1 {
+    margin-bottom: 12px;
+}
+
+.sent-box p {
+    margin-bottom: 24px;
+}
+
+.back-link {
+    color: var(--color-primary);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* ===== エラーページ ===== */
+h1 + p {
+    font-size: 16px;
+    color: var(--color-muted);
+}
