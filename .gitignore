@@ -10,6 +10,7 @@
 
 # deps
 .deno/
+deno.lock
 
 # env
 .env
