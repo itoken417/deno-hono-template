@@ -8,7 +8,7 @@ const __filename = fileURLToPath(import.meta.url)
 const __dirname  = dirname(__filename)
 const appDir     = resolve(__dirname, '..')
 
-loadSync({ envPath: resolve(appDir, '.env'), export: true })
+loadSync({ envPath: resolve(appDir, '.env'), export: true });
 
 (async () => {
     console.log('=== PG setup ===')
