@@ -165,6 +165,11 @@ ln -sf ${confSrcPath} ${confDstPath}
 chcon -t httpd_config_t "${confSrcPath}"
 nginx -t && (systemctl reload nginx 2>/dev/null || systemctl start nginx)
 
+if command -v getenforce &>/dev/null && [ "$(getenforce)" != "Disabled" ]; then
+    semanage fcontext -a -t systemd_unit_file_t "${serviceSrcPath}" 2>/dev/null || semanage fcontext -m -t systemd_unit_file_t "${serviceSrcPath}"
+    semanage fcontext -a -t bin_t "${denoBin}" 2>/dev/null || semanage fcontext -m -t bin_t "${denoBin}"
+    restorecon -v "${serviceSrcPath}" "${denoBin}"
+fi
 systemctl link ${serviceSrcPath}
 systemctl daemon-reload
 systemctl start  ${serviceName}
@@ -217,6 +222,11 @@ ln -sf ${confSrcPath} ${confDstPath}
 chcon -t httpd_config_t "${confSrcPath}"
 nginx -t && systemctl reload nginx
 
+if command -v getenforce &>/dev/null && [ "$(getenforce)" != "Disabled" ]; then
+    semanage fcontext -a -t systemd_unit_file_t "${serviceSrcPath}" 2>/dev/null || semanage fcontext -m -t systemd_unit_file_t "${serviceSrcPath}"
+    semanage fcontext -a -t bin_t "${denoBin}" 2>/dev/null || semanage fcontext -m -t bin_t "${denoBin}"
+    restorecon -v "${serviceSrcPath}" "${denoBin}"
+fi
 systemctl link ${serviceSrcPath}
 systemctl daemon-reload
 systemctl start  ${serviceName}

@@ -1,7 +1,7 @@
 {
   "tasks": {
-    "dev": "deno run --watch --allow-all src/index.tsx",
-    "start": "deno run --allow-all src/index.tsx",
+    "dev": "deno run --watch --allow-all --sloppy-imports src/index.tsx",
+    "start": "deno run --allow-all --sloppy-imports src/index.tsx",
     "setup:env": "deno run --allow-all setup/01_create_env.js",
     "setup:pg": "deno run --allow-all setup/02_setup_pg.js",
     "setup:admin": "deno run --allow-all setup/03_add_admin.js",
@@ -11,7 +11,7 @@
   },
   "imports": {
     "hono": "npm:hono@^4.6.17",
-    "hono/": "npm:hono@^4.6.17/",
+    "hono/": "npm:/hono/",
     "hono-sessions": "npm:hono-sessions@^0.7.1",
     "pino": "npm:pino@^10.3.1",
     "nodemailer": "npm:nodemailer@^8.0.7",
